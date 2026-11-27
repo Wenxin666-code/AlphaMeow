@@ -53,7 +53,7 @@ python -m http.server 8765 --directory docs
 
 网页布局和样式在 `docs/index.html` 和 `docs/style.css`。棋局交互在 `docs/app.js`，规则判定在 `docs/rules.js`，引擎调用在 `docs/engine-worker.js`。只调整网页外观时可直接编辑静态文件。
 
-棋盘白框顶部的文心艺术字使用 [透明 PNG 素材](docs/assets/wenxin-signature.png)，由 `docs/index.html` 的棋盘标题区域加载，显示尺寸在 `docs/style.css` 中设置。
+页首的文心艺术字使用 [透明 PNG 素材](docs/assets/wenxin-signature.png)，由 `docs/index.html` 的页首加载，显示尺寸在 `docs/style.css` 中设置。
 
 在 Linux 或 WSL 中用 [WASI SDK 27](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-27) 重建引擎。提交更新后的引擎或权重时，运行冒烟测试并更新 `docs/index.html` 中 `app.js` 的版本参数，以便浏览器加载新版资源。GitHub Pages 从 `main` 的 `/docs` 发布。
 
