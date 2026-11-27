@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="打开棋盘，和 AlphaMeow 下五子棋。">
-  <meta name="theme-color" content="#143c35">
+  <meta name="theme-color" content="#fbf4ea">
   <title>AlphaMeow · 阿法喵呜</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=cat-ui">
 </head>
 <body>
   <main class="shell">
     <header class="masthead">
       <div class="wordmark">
-        <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="mark" aria-hidden="true"><span class="paw"></span></div>
         <div>
           <h1>AlphaMeow <span>阿法喵呜</span></h1>
-          <p>和阿法喵呜下五子棋</p>
         </div>
       </div>
-      <a class="repository" href="https://github.com/Wenxin666-code/AlphaMeow">项目仓库</a>
+      <a class="repository" href="https://github.com/Wenxin666-code/AlphaMeow">项目仓库 <span aria-hidden="true">↗</span></a>
     </header>
     <div class="layout">
       <section class="board-card" aria-label="五子棋棋盘">
+        <div class="board-heading">
+          <h2>五子棋</h2>
+          <span aria-hidden="true">15 × 15</span>
+        </div>
         <div class="board-frame">
           <div id="columns" class="axis columns" aria-hidden="true"></div>
           <div id="rows" class="axis rows" aria-hidden="true"></div>
@@ -29,24 +32,29 @@
         </div>
       </section>
       <aside class="controls" aria-label="对局设置">
-        <div class="game-state" aria-live="polite">
-          <h2 id="status">正在载入 AlphaMeow</h2>
-          <p id="turn-detail">模型在浏览器中运行。</p>
-        </div>
-        <fieldset>
-          <legend>选择执棋颜色</legend>
-          <div class="sides">
-            <label><input type="radio" name="side" value="1" checked>
-              <span><i class="sample black" aria-hidden="true"></i>黑棋</span>
-            </label>
-            <label><input type="radio" name="side" value="-1">
-              <span><i class="sample white" aria-hidden="true"></i>白棋</span>
-            </label>
+        <div class="game-state">
+          <div class="game-message" aria-live="polite">
+            <h2 id="status">正在载入 AlphaMeow</h2>
+            <p id="turn-detail">模型在浏览器中运行。</p>
           </div>
-        </fieldset>
-        <button type="button" id="restart">重新开局</button>
-        <p id="last-move" class="last-move">还没有落子</p>
-        <p class="rules">黑棋先行，五连及以上获胜，双方无禁手。</p>
+          <img class="mascot" src="./assets/mascot.webp" width="478" height="390" alt="">
+        </div>
+        <div class="control-panel">
+          <fieldset>
+            <legend>选择执棋颜色</legend>
+            <div class="sides">
+              <label><input type="radio" name="side" value="1" checked>
+                <span><i class="sample black" aria-hidden="true"></i>黑棋</span>
+              </label>
+              <label><input type="radio" name="side" value="-1">
+                <span><i class="sample white" aria-hidden="true"></i>白棋</span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="button" id="restart"><span aria-hidden="true">↻</span> 重新开局</button>
+          <p id="last-move" class="last-move">还没有落子</p>
+          <p class="rules">黑棋先行，五连及以上获胜，双方无禁手。</p>
+        </div>
       </aside>
     </div>
     <noscript><p>请启用 JavaScript 以加载模型和棋盘。</p></noscript>
