@@ -1,0 +1,42 @@
+{
+  "name": "AlphaMeow",
+  "board_size": 15,
+  "width": 32,
+  "residual_blocks": 5,
+  "parameters": 93121,
+  "weights_sha256": "a02510baf5dc55914157f74a425d4f07129277e5055857857b6ed9ef4bfb7427",
+  "source_checkpoint_sha256": "11a4de72d1f319ac43bd0678c0c01d3ded919ae758c2cea7966e3bf0d28b7c18",
+  "tensor_order": [
+    "features.0.weight",
+    "features.0.bias",
+    "features.2.layers.0.weight",
+    "features.2.layers.0.bias",
+    "features.2.layers.2.weight",
+    "features.2.layers.2.bias",
+    "features.3.layers.0.weight",
+    "features.3.layers.0.bias",
+    "features.3.layers.2.weight",
+    "features.3.layers.2.bias",
+    "features.4.layers.0.weight",
+    "features.4.layers.0.bias",
+    "features.4.layers.2.weight",
+    "features.4.layers.2.bias",
+    "features.5.layers.0.weight",
+    "features.5.layers.0.bias",
+    "features.5.layers.2.weight",
+    "features.5.layers.2.bias",
+    "features.6.layers.0.weight",
+    "features.6.layers.0.bias",
+    "features.6.layers.2.weight",
+    "features.6.layers.2.bias",
+    "policy_head.weight",
+    "policy_head.bias"
+  ],
+  "search": {
+    "depth": 11,
+    "width": 9,
+    "prior_weight": 18,
+    "nodes": 130000,
+    "threat_nodes": 140
+  }
+}
