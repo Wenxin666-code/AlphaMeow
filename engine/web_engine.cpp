@@ -91,6 +91,10 @@ int alphameow_play(int player) {
     }
     for (float& score : prior) score /= sum;
 
+    if (std::all_of(board.begin(), board.end(), [](int8_t cell) { return cell == 0; })) {
+        return points / 2;
+    }
+
     int move = -1;
     int depth = 0;
     choose_extended_batch(board.data(), player, prior.data(), 1, 11, 9, 18,

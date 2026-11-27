@@ -12,6 +12,7 @@ const engine = await createEngine(file("../docs/assets/alphameow.wasm"), weights
 
 const empty = new Int8Array(POINTS);
 const first = engine.play(empty, BLACK);
+assert.equal(first, 7 * SIZE + 7);
 assert.equal(first, engine.play(empty, BLACK));
 const reply = empty.slice();
 reply[first] = BLACK;
@@ -27,4 +28,4 @@ mustWin[finisher] = BLACK;
 assert.equal(winningLine(mustWin, finisher).length, 5);
 mustWin[7 * SIZE + 9] = BLACK;
 assert.equal(winningLine(mustWin, finisher).length, 6);
-console.log("AlphaMeow: verified model digest, deterministic legal moves, immediate win/defense and overline.");
+console.log("AlphaMeow: verified model digest, center opening, deterministic legal moves, immediate win/defense and overline.");
