@@ -119,7 +119,9 @@ function showError(message) {
 
 function connect() {
   try {
-    worker = new Worker(new URL("./engine-worker.js", import.meta.url), { type: "module" });
+    const workerUrl = new URL("./engine-worker.js", import.meta.url);
+    workerUrl.search = new URL(import.meta.url).search;
+    worker = new Worker(workerUrl, { type: "module" });
     worker.onmessage = ({ data }) => {
       if (data.type === "ready") {
         ready = true;

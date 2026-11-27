@@ -36,7 +36,7 @@ python -m http.server 8765 --directory docs
 
 网页布局和样式在 `docs/index.html` 和 `docs/style.css`。棋局交互在 `docs/app.js`，规则判定在 `docs/rules.js`，引擎调用在 `docs/engine-worker.js`。只调整网页外观时可直接编辑静态文件。
 
-在 Linux 或 WSL 中用 [WASI SDK 27](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-27) 重建引擎。修改源码后运行冒烟测试，并提交更新后的网页资产。GitHub Pages 从 `main` 的 `/docs` 发布。
+在 Linux 或 WSL 中用 [WASI SDK 27](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-27) 重建引擎。提交更新后的引擎或权重时，运行冒烟测试并更新 `docs/index.html` 中 `app.js` 的版本参数，以便浏览器加载新版资源。GitHub Pages 从 `main` 的 `/docs` 发布。
 
 ```sh
 WASI_SDK_PATH=/path/to/wasi-sdk-27 bash tools/build-wasm.sh

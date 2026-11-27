@@ -1,7 +1,9 @@
 import { createEngine } from "./engine-runtime.js";
 
 async function readAsset(name) {
-  const response = await fetch(new URL(name, import.meta.url));
+  const assetUrl = new URL(name, import.meta.url);
+  assetUrl.search = new URL(import.meta.url).search;
+  const response = await fetch(assetUrl);
   if (!response.ok) throw new Error("无法加载 " + name);
   return response.arrayBuffer();
 }
