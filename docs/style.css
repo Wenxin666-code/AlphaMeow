@@ -100,13 +100,18 @@ h1 span {
 .board-card, .control-panel { background: var(--paper); }
 .board-card { padding: clamp(12px, 2.25vw, 24px); }
 .board-heading {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   margin: 0 1px 13px;
 }
 .board-heading h2 { margin: 0; font-size: 1.13rem; }
-.board-heading span { color: var(--muted); font-size: .84rem; font-weight: 650; letter-spacing: .05em; }
+.board-heading span { justify-self: end; color: var(--muted); font-size: .84rem; font-weight: 650; letter-spacing: .05em; }
+.signature {
+  display: block;
+  width: clamp(104px, 14vw, 144px);
+  height: auto;
+}
 .board-frame {
   display: grid;
   grid-template: 18px auto / 21px minmax(0, 1fr);
